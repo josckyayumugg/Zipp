@@ -250,7 +250,7 @@ export default function ContactsReply({ route, navigation }) {
           <View style={styles.infoTextContainer}>
             <Text style={styles.infoLabel}>Available Hours</Text>
             <Text style={styles.infoValue}>
-              {seller?.openHours || "Mon - Sat, 8AM - 6PM"}
+              {seller?.workingHrs || "Mon - Sat, 8AM - 6PM"}
             </Text>
           </View>
         </View>

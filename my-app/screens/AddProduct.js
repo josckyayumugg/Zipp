@@ -74,7 +74,7 @@ export default function AddProduct({ route, navigation }) {
       category: "",
       currency: "RWF",
       brand: "",
-      price: "",
+      price: null,
       profileId: "",
     },
   });
@@ -89,7 +89,7 @@ export default function AddProduct({ route, navigation }) {
     { label: "Body part(ibice by'imodoka)", value: "body" },
     { label: "Engine(moteri)", value: "engine" },
     { label: "Electricity", value: "electricity" },
-    { label: "Light(amatara)", value: "light" },
+    { label: "Light(amatara)", value: "lights" },
     { label: "Brakes(Feri)", value: "brakes" },
     { label: "Suspension", value: "suspension" },
     { label: "others(ibindi", value: "others" },
@@ -233,7 +233,7 @@ export default function AddProduct({ route, navigation }) {
               more: "",
               category: "",
               currency: "RWF",
-              price: "",
+              price: null,
               images: [],
             });
             setIsEditing(false);
@@ -715,9 +715,10 @@ export default function AddProduct({ route, navigation }) {
             <Text style={styles.headerTitle}>Price (optional)</Text>
             <Controller
               control={control}
+              rules={{ required: "price is required" }}
               render={({ field: { onChange, onBlur, value } }) => (
                 <InputText
-                  placeholder={"300,000 RWF"}
+                  placeholder={"300000 RWF"}
                   onBlur={onBlur}
                   placeholderTextColor={GlobalStyles.Primary_Grey}
                   onChange={onChange}
@@ -732,6 +733,9 @@ export default function AddProduct({ route, navigation }) {
               )}
               name="price"
             />
+            <Text style={[{ fontSize: 11, color: "red" }]}>
+              {errors?.price?.message}
+            </Text>
           </View>
 
           <View style={{ alignSelf: "flex-end", height: 50, width: 90 }}>

@@ -246,7 +246,7 @@ export default function DealContacts({ route, navigation }) {
           <View style={styles.infoTextContainer}>
             <Text style={styles.infoLabel}>Available Hours</Text>
             <Text style={styles.infoValue}>
-              {seller?.openHours || "Open, 8AM - 7PM"}
+              {seller?.workingHours || "8AM - 8PM"}
             </Text>
           </View>
         </View>

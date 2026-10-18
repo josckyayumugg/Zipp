@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 
 import { SafeAreaView } from "react-native";
-import { Modal } from "react-native";
+import {} from "react-native";
 
 import { useCallback } from "react";
 import { useFocusEffect } from "@react-navigation/native";
+import { Modal } from "react-native";
 import {
   View,
   Text,
@@ -73,7 +74,7 @@ export default function EditDealModal({ isVisible, setIsVisible, editId }) {
       currency: "RWF",
       more: "",
       brand: "",
-      price: "",
+      price: null,
       createdBy: "",
     },
   });
@@ -199,7 +200,7 @@ export default function EditDealModal({ isVisible, setIsVisible, editId }) {
             more: "",
             year: "",
             brand: "",
-            price: "",
+            price: null,
             createdBy: "",
           });
           queryClient.invalidateQueries("allDeals");
@@ -594,6 +595,9 @@ export default function EditDealModal({ isVisible, setIsVisible, editId }) {
                 <Text style={styles.headerTitle}>Price (optional)</Text>
                 <Controller
                   control={control}
+                  rules={{
+                    required: "price is required",
+                  }}
                   render={({ field: { onChange, onBlur, value } }) => (
                     <InputText
                       placeholder={"300,000 RWF"}
@@ -615,6 +619,11 @@ export default function EditDealModal({ isVisible, setIsVisible, editId }) {
                   )}
                   name="price"
                 />
+                {errors?.price && (
+                  <Text style={{ color: "red", fontSize: 11 }}>
+                    {errors?.price.message}
+                  </Text>
+                )}
               </View>
 
               <View style={{ alignSelf: "flex-end", height: 50, width: 90 }}>

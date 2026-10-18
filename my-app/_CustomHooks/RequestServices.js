@@ -104,7 +104,8 @@ export function useGetAllRequests(filter, bool, search, profileId) {
 
       if (search) {
         query = query.or(
-          `name.ilike.%${search}%,brand.ilike.%${search}%,description.ilike.%${search}%,modal.ilike.%${search}%,more.ilike.%${search}%`,
+          `name.ilike.%${search}%,brand.ilike.%${search}%,description.ilike.%${search}%,
+          .ilike.%${search}%,more.ilike.%${search}%`,
         );
       }
       if (profileId) {

@@ -3,13 +3,12 @@ module.exports = {
     name: "Ksmarting",
     scheme: "ksmartingauto",
     slug: "my-app",
-    version: "1.0.0",
+    version: "1.0.4",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
     ios: {
       supportsTablet: true,
-      buildNumber: "1.0.0",
       bundleIdentifier: "com.ksmarting",
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
@@ -18,7 +17,6 @@ module.exports = {
     android: {
       googleServicesFile:
         process.env.GOOGLE_SERVICES_JSON || "./google-services.json",
-      versionCode: 1,
       package: "com.ksmarting",
     },
     web: {
@@ -32,13 +30,15 @@ module.exports = {
           color: "#ffffff",
         },
       ],
+
+   
       [
         "expo-splash-screen",
         {
           backgroundColor: "#ffffff",
           image: "./assets/splash-icon.png",
           imageWidth: 200,
-        }, 
+        },
       ],
       "expo-font",
       "expo-status-bar",

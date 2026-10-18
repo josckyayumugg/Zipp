@@ -30,6 +30,7 @@ export default function EditProfile() {
     error: errorProfile,
     isPending: isPendingProfile,
   } = useGetCurrentProfile(user?.id);
+
   const {
     control,
     handleSubmit,
@@ -43,6 +44,7 @@ export default function EditProfile() {
       sellerNames: "",
       directions: "",
       tin: "",
+      workingHrs: "",
     },
   });
   const { mutate, isPending, isError, error } = useUpdateProfile();
@@ -63,7 +65,7 @@ export default function EditProfile() {
         },
         onError: (error) => {
           Toast.show({
-            type: "!error",
+            type: "error",
             text1: "Update failed",
             text2: error?.message || "Something went wrong. Please try again.",
             position: "top",
@@ -79,6 +81,7 @@ export default function EditProfile() {
         sellerNames: profile?.sellerNames,
         directions: profile?.directions,
         tin: profile?.tin,
+        workingHrs: profile?.workingHrs,
       });
     }
   }, [profile]);
@@ -143,7 +146,28 @@ export default function EditProfile() {
           />
         </View>
         <View>
-          <Text style={styles.label}>Tin number</Text>
+          <Text style={styles.label}>Available Hours</Text>
+          <Controller
+            control={control}
+            rules={{
+              maxLength: 60,
+            }}
+            render={({ field: { onChange, onBlur, value } }) => (
+              <InputText
+                styled={styles.input}
+                onBlur={onBlur}
+                placeholder={"Mon-Frid 8AM-9PM"}
+                maxLength={50}
+                placeholderTextColor={GlobalStyles.Primary_Grey}
+                value={value}
+                onChange={onChange}
+              />
+            )}
+            name="workingHrs"
+          />
+        </View>
+        <View>
+          <Text style={styles.label}>TIN/ID</Text>
           <Controller
             control={control}
             rules={{

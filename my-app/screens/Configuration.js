@@ -359,7 +359,7 @@ export default function ConfigureProfile({ route, navigation }) {
           {/* TIN NUMBER */}
           <View style={styles.inputWrapper}>
             <Text style={[styles.smallT, styles.bold, { marginBottom: 6 }]}>
-              TIN NUMBER (TAX ID) *
+              TIN/ID (optional)
             </Text>
             <View style={[styles.row, styles.bordeR, styles.inputFieldOuter]}>
               <Ionicons
@@ -370,7 +370,6 @@ export default function ConfigureProfile({ route, navigation }) {
               />
               <Controller
                 control={control}
-                rules={{ required: "TIN identification is required" }}
                 name="tin"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <InputText
@@ -385,9 +384,6 @@ export default function ConfigureProfile({ route, navigation }) {
                 )}
               />
             </View>
-            {errors.tin && (
-              <Text style={styles.errorText}>{errors.tin.message}</Text>
-            )}
           </View>
           {/* WEBSITE LINK */}
           <View style={styles.inputWrapper}>
@@ -438,13 +434,13 @@ export default function ConfigureProfile({ route, navigation }) {
                 color={GlobalStyles.Primary_Grey}
                 style={[
                   styles.iconSpacer,
-                  { alignSelf: "flex-start", marginTop: 14 },
+                  { alignSelf: "center", marginTop: 14 },
                 ]}
               />
               <Controller
                 control={control}
                 rules={{
-                  required: "Directions are required to help drivers find you",
+                  required: "Directions are required to help users find you",
                 }}
                 name="directions"
                 render={({ field: { onChange, onBlur, value } }) => (

@@ -8,7 +8,6 @@ import { ActivityIndicator } from "react-native";
 import { useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { useGetCurrentProfile } from "../_CustomHooks/Authentication";
-import LargeSpinner from "./LargSpinner";
 
 export default function ProductCard({
   Stylesy,
@@ -51,7 +50,7 @@ export default function ProductCard({
           position: "relative",
           // Android shadow
           elevation: 8,
-          backgroundColor:"white"
+          backgroundColor: "white",
         },
         styles.bordeR,
         styles.smallMVertical,

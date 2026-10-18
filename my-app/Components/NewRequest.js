@@ -73,7 +73,7 @@ export default function NewRequestModal({
             modal: "",
             year: "",
             more: "",
-            budget: "",
+            budget: null,
             currency: "RWF",
           });
           queryClient.invalidateQueries({
@@ -274,7 +274,7 @@ export default function NewRequestModal({
                     </View>
 
                     <View style={{ width: "32%" }}>
-                      <Text style={[styles.smallT]}>Modal</Text>
+                      <Text style={[styles.smallT]}>Model</Text>
 
                       <Controller
                         control={control}

@@ -72,7 +72,7 @@ export default function CreateDealModal({ visible, setIsVisible }) {
       currency: "RWF",
       more: "",
       brand: "",
-      price: "",
+      price: null,
       createdBy: "",
     },
   });
@@ -176,15 +176,26 @@ export default function CreateDealModal({ visible, setIsVisible }) {
             year: "",
             details: "",
             currency: "RWF",
-            price: "",
+            price: null,
           });
           setIsVisible(false);
           queryClient.invalidateQueries("allDeals");
         },
+        onError: () => {
+          Toast.show({
+            type: "error",
+            text1: "Error 👋",
+            text2: "Deal failed to add!",
+            position: "top", // or "bottom"
+            visibilityTime: 3000,
+          });
+        },
       },
     );
   }
+  if (errorDeal) {
 
+  }
   return (
     <Modal
       visible={visible}
@@ -368,7 +379,7 @@ export default function CreateDealModal({ visible, setIsVisible }) {
               />
 
               {errors.name && (
-                <Text style={{ color: "red" }}>{errors.name.message}</Text>
+                <Text style={{ color: "red" }}>{errors?.name?.message}</Text>
               )}
             </View>
 
@@ -567,6 +578,9 @@ export default function CreateDealModal({ visible, setIsVisible }) {
                 <Text style={styles.headerTitle}>Price (optional)</Text>
                 <Controller
                   control={control}
+                  rules={{
+                    required: "price  is required",
+                  }}
                   render={({ field: { onChange, onBlur, value } }) => (
                     <InputText
                       placeholder={"300,000 RWF"}
@@ -588,6 +602,11 @@ export default function CreateDealModal({ visible, setIsVisible }) {
                   )}
                   name="price"
                 />
+                {errors.price && (
+                  <Text style={{ color: "red", fontSize: 11 }}>
+                    {errors.price?.message}
+                  </Text>
+                )}
               </View>
 
               <View style={{ alignSelf: "flex-end", height: 50, width: 90 }}>

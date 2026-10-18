@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { useFonts } from "expo-font";
+import { isLoading, useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -41,7 +41,7 @@ import Profile from "./screens/Profile";
 import EditProfile from "./screens/ProfileEditint";
 import ViewReplies from "./screens/Replies";
 import RespondToRequest from "./screens/Replying";
-
+import { useGetAuthUserAndProfile } from "./_CustomHooks/Authentication";
 import * as Notifications from "expo-notifications";
 import * as SplashScreen from "expo-splash-screen";
 import DealsRow from "./Components/ProfileDeals";
@@ -72,6 +72,7 @@ function Tabs() {
     data: userTabs,
     isPending: isPendingUser,
     error: errorUserTabs,
+    isLoading: isLoadingUser,
   } = useGetCurrentUser();
   const {
     isPendingNotifications,
@@ -224,20 +225,15 @@ function AppContent() {
   const [notification, setNotification] = useState(undefined);
 
   const {
-    data: user,
-    isPending: isCheckingSession,
-    error: errorUser,
-  } = useGetCurrentUser();
-  const {
-    data: profile,
-    isPending: isPendingProfile,
-    error: errorProfile,
-  } = useGetCurrentProfile(user?.id);
+    data: userProfile,
+    error: errorUserProfile,
+    isLoading: isLoadingUserProfile,
+  } = useGetAuthUserAndProfile();
 
   useEffect(() => {
-    if (user?.id) {
+    if (userProfile?.user?.id) {
       scheduleNotificationHandler();
-      registerAndSaveToken(user.id);
+      registerAndSaveToken(userProfile?.user?.id);
 
       const responseListener =
         Notifications.addNotificationResponseReceivedListener((response) => {
@@ -255,8 +251,9 @@ function AppContent() {
         responseListener.remove();
       };
     }
-  }, [user?.id]);
-  if (!loaded || isCheckingSession) {
+  }, [userProfile?.user?.id]);
+
+  if (!loaded || isLoadingUserProfile) {
     return (
       <View
         style={{
@@ -271,7 +268,7 @@ function AppContent() {
     );
   }
 
-  if (error || errorProfile) {
+  if (error || errorUserProfile) {
     return (
       <View
         style={{
@@ -281,37 +278,12 @@ function AppContent() {
           alignItems: "center",
         }}
       >
-        {
-          <ErrorMessage
-            message={
-              error
-                ? "! Couldn't load the fonts try again"
-                : errorProfile?.message
-            }
-          />
-        }
+        {<ErrorMessage message={error?.message || errorUserProfile?.message} />}
       </View>
     );
   }
 
-  // if (errorUser) {
-  //   return (
-  //     <NavigationContainer>
-  //       <Stack.Navigator>
-  //         <Stack.Screen
-  //           name="error"
-  //           component={ErrorPage}
-  //           options={{
-  //             headerShown: false,
-  //             headerTintColor: "#fff", // back button and title color
-  //           }}
-  //         />
-  //       </Stack.Navigator>
-  //     </NavigationContainer>
-  //   );
-  // }
-
-  if (!user) {
+  if (!userProfile?.user) {
     return (
       <NavigationContainer ref={navigationRef}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -374,10 +346,8 @@ function AppContent() {
       </NavigationContainer>
     );
   }
-  if (user && isPendingProfile) {
-    return <LoadingPaging />;
-  }
-  if (!profile) {
+
+  if (!userProfile?.profile && !isLoadingUserProfile) {
     return (
       <NavigationContainer ref={navigationRef}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>

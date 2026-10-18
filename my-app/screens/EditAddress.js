@@ -230,11 +230,7 @@ export default function EditAddress() {
             <Text style={styles.subValue}>{profile?.type}</Text>
           </View>
 
-          <Ionicons
-            name="ellipsis-vertical"
-            size={18}
-            color={GlobalStyles.Primary_Grey}
-          />
+          
         </View>
         <View style={styles.row}>
           <View style={{ flex: 1 }}>
@@ -243,11 +239,7 @@ export default function EditAddress() {
             <Text style={styles.subValue}>{formattedDate}</Text>
           </View>
 
-          <Ionicons
-            name="ellipsis-vertical"
-            size={18}
-            color={GlobalStyles.Primary_Grey}
-          />
+          
         </View>
       </View>
       <Button

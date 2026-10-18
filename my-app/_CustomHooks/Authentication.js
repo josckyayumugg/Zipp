@@ -2,17 +2,17 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../_lib/supabase";
 import * as Notifications from "expo-notifications";
 
-export async function getCurrentUser() {
-  const { data: session } = await supabase.auth.getSession();
-  if (!session.session) return null;
-  const { data, errorUser } = await supabase.auth.getUser();
+// export async function getCurrentUser() {
+//   const { data: session } = await supabase.auth.getSession();
+//   if (!session.session) return null;
+//   const { data, errorUser } = await supabase.auth.getUser();
 
-  if (errorUser) {
-    throw errorUser;
-  }
+//   if (errorUser) {
+//     throw errorUser;
+//   }
 
-  return data?.user;
-}
+//   return data?.user;
+// }
 
 export function useSignUp() {
   return useMutation({
@@ -49,6 +49,7 @@ export function useGetCurrentUser() {
     queryFn: async () => {
       const { data: sessionData } = await supabase.auth.getSession();
       if (!sessionData.session) return null;
+
       const { data, error } = await supabase.auth.getUser();
       if (error) throw error;
       return data.user;
@@ -70,8 +71,9 @@ export function useLogin() {
       }
       return true;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+      await queryClient.invalidateQueries({ queryKey: ["profile"] });
     },
   });
 }
@@ -91,8 +93,9 @@ export function useLogout() {
         throw error;
       }
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["currentUser"] });
     },
   });
 }
@@ -172,9 +175,48 @@ export function useGetCurrentProfile(id) {
         throw error;
       }
 
-      return data;
+      return data || {};
     },
     enabled: !!id,
+  });
+}
+
+export function useGetAuthUserAndProfile() {
+  return useQuery({
+    queryKey: ["authUserAndProfile"],
+    queryFn: async () => {
+      // 1. Get Session
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!sessionData.session) {
+        return { user: null, profile: null };
+      }
+
+      // 2. Get User
+      const { data: userData, error: userError } =
+        await supabase.auth.getUser();
+      if (userError) throw userError;
+      const user = userData.user;
+
+      if (!user) {
+        return { user: null, profile: null };
+      }
+
+      // 3. Get Profile linked to User
+      const { data: profile, error: profileError } = await supabase
+        .from("Profiles")
+        .select("*")
+        .eq("profileId", user.id)
+        .abortSignal(AbortSignal.timeout(5000))
+        .maybeSingle();
+
+      if (profileError) throw profileError;
+
+      return { user, profile };
+    },
+    retry: false,
+    staleTime: 1000 * 60 * 5, // 5 minutes cache
   });
 }
 
@@ -220,7 +262,7 @@ export function useRequireToken() {
         }
         return data;
       } catch (error) {
-        console.log({ error });
+      
 
         throw error;
       }

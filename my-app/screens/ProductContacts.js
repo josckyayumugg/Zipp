@@ -266,7 +266,7 @@ export default function ProductContacts({ route, navigation }) {
           <View style={styles.infoTextContainer}>
             <Text style={styles.infoLabel}>Available Hours</Text>
             <Text style={styles.infoValue}>
-              {seller?.openHours || "Mon - Sat, 8AM - 6PM"}
+              {seller?.workingHrs || "Mon - Sat, 8AM - 6PM"}
             </Text>
           </View>
         </View>
@@ -306,24 +306,26 @@ export default function ProductContacts({ route, navigation }) {
               Umucuruzi ntagicuruzwa afite? tumenyeshe{" "}
             </Text>
           </View>
-          <Button
-            content={
-              <Text
-                style={[
-                  {
-                    color: "red",
-                    textDecoration: "underline",
-                    fontFamily: "Roboto-Light",
-                  },
-                ]}
-              >
-                Report seller has no product
-              </Text>
-            }
-            onPress={() => {
-              setIsVisible(true);
-            }}
-          />
+          {product?.reported ? null : (
+            <Button
+              content={
+                <Text
+                  style={[
+                    {
+                      color: "red",
+                      textDecoration: "underline",
+                      fontFamily: "Roboto-Light",
+                    },
+                  ]}
+                >
+                  Report seller has no product
+                </Text>
+              }
+              onPress={() => {
+                setIsVisible(true);
+              }}
+            />
+          )}
         </View>
         {isVisible && (
           <ConfirmReportProduct
