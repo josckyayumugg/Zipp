@@ -22,9 +22,7 @@ export default function SettingsPage() {
   }
 
   function LogoutHandler() {
-    
     if (user?.id) {
-      
       mutate(user?.id, {
         onSuccess: () => {
           queryClient.invalidateQueries("currentUser");
@@ -130,6 +128,14 @@ export default function SettingsPage() {
         title="Privacy Policy"
         onPress={() => {
           navigation.navigate("Privacy");
+        }}
+      />
+
+      <SettingItem
+        icon="person-remove-outline"
+        title="Delete Account"
+        onPress={() => {
+          navigation.navigate("deleteAccount");
         }}
       />
       {error ? <Text style={{ color: "red" }}>{error?.message}</Text> : null}

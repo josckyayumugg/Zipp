@@ -159,6 +159,35 @@ export function useCreateProfile() {
     },
   });
 }
+export function useDeleteAccount() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async () => {
+      // stop the daily notification on this device
+      try {
+        await Notifications.cancelScheduledNotificationAsync("dailyWhatsNew");
+      } catch (e) {}
+      // delete all data + the login on the server
+      const { data: sessionData } = await supabase.auth.getSession();
+
+      const { error } = await supabase.rpc("delete_my_account");
+      if (error) throw error;
+
+      // the user no longer exists on the server, so only clear the local session
+      await supabase.auth.signOut({ scope: "local" });
+    },
+
+    // onSuccess: () => {
+    //   queryClient.clear();
+    //   // AppContent reads this key, so this switches to the logged-out stack
+    //   queryClient.setQueryData(["authUserAndProfile"], {
+    //     user: null,
+    //     profile: null,
+    //   });
+    // },
+  });
+}
 
 export function useGetCurrentProfile(id) {
   return useQuery({
@@ -262,8 +291,6 @@ export function useRequireToken() {
         }
         return data;
       } catch (error) {
-      
-
         throw error;
       }
     },

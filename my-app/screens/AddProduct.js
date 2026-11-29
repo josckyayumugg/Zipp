@@ -171,7 +171,7 @@ export default function AddProduct({ route, navigation }) {
     if (cameraPermissionInformation.status === PermissionStatus.DENIED) {
       Alert.alert(
         "Insufficient Permissions!",
-        "You need to grant camera Permissions to use this app",
+        "KSMARTING uses your camera to take photos of spare parts and upload them to your products listings",
       );
       return false;
     }

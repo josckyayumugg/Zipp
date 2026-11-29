@@ -8,6 +8,7 @@ import FullWidthStoryCard from "../Components/FullCard";
 import ProductCardHome from "../Components/ProductCardHom";
 import Categories from "../Components/Categories";
 import CreateDealModal from "../Components/CreateDealModal";
+import { useGetCurrentUser } from "../_CustomHooks/Authentication";
 
 import {
   useGetAllProductDeals,
@@ -16,6 +17,7 @@ import {
 
 import FullWidthNoData from "../Components/FullCardNoData";
 import LoadingPaging from "../Components/LoadingPaging";
+import ErrorMessage from "../Components/ErrorMessage";
 
 export default function Home({ route }) {
   const Navigation = useNavigation();
@@ -62,7 +64,11 @@ export default function Home({ route }) {
     if (dataDeals.length === 0) return;
     setIsCurrentDeal((prev) => (prev === 0 ? dataDeals.length - 1 : prev - 1));
   };
-
+  const {
+    data: user,
+    isLoading: isLoadingUser,
+    error: errorUser,
+  } = useGetCurrentUser();
   const {
     data: dataHome,
     isLoading: isLoadingHomeProducts,
@@ -75,7 +81,14 @@ export default function Home({ route }) {
   const homeData = dataHome ? dataHome?.pages.flatMap((page) => page) : [];
   const activeProduct = dataDeals?.[isCurrentDeal];
 
-  if (pendingHomeProducts) return <LoadingPaging />;
+  if (pendingHomeProducts || isLoadingUser) return <LoadingPaging />;
+  if (errorHomeProducts || errorUser)
+    return (
+      <ErrorMessage
+        message={errorHomeProducts?.message || errorUser?.message}
+        ButtonContent={'Try again'}
+      />
+    );
 
   return (
     <View style={[styles.container]}>
@@ -96,6 +109,7 @@ export default function Home({ route }) {
               width: "85%",
               marginHorizontal: "auto",
             }}
+            user={user?.id}
             product={item}
             setIsImageLoaded={setIsImageLoaded}
             isImageLoaded={isImageLoaded}
@@ -130,7 +144,7 @@ export default function Home({ route }) {
                 handlePrev={handlePrev}
               />
             )}
-            <Categories />
+            <Categories user={user} />
           </>
         }
       />

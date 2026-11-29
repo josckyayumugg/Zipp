@@ -119,7 +119,7 @@ export default function CreateDealModal({ visible, setIsVisible }) {
     if (cameraPermissionInformation.status === PermissionStatus.DENIED) {
       Alert.alert(
         "Insufficient Permissions!",
-        "You need to grant camera Permissions to use this app",
+        s
       );
       return false;
     }
@@ -194,7 +194,6 @@ export default function CreateDealModal({ visible, setIsVisible }) {
     );
   }
   if (errorDeal) {
-
   }
   return (
     <Modal

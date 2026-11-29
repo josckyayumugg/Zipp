@@ -10,8 +10,8 @@ export default function ProductCardHome({
   Stylesy,
   isImageLoaded,
   setIsImageLoaded,
-
   data,
+  user,
 }) {
   const navigator = useNavigation();
 
@@ -281,7 +281,10 @@ export default function ProductCardHome({
         >
           <Button
             onPress={() => {
-              navigator.navigate("Product", { productId: data?.id });
+              navigator.navigate(user ? "Product" : "K-Product", {
+                productId: data?.id,
+                user: user,
+              });
             }}
             styles={{
               paddingVertical: 4,

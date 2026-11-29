@@ -309,6 +309,7 @@ export default function Search() {
             setIsImageLoaded={setIsImageLoaded}
             imageHeight={"10%"}
             data={item}
+            user={user}
             profile={currentProfile}
           />
         )}

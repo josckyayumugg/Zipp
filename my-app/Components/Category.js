@@ -3,15 +3,16 @@ import { View, Text, StyleSheet, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { GlobalStyles } from "../Constants";
-export default function Category({ icon, name, searchQuery }) {
+export default function Category({ icon, name, searchQuery, user }) {
   const Navigation = useNavigation();
   return (
     <Pressable
       style={({ pressed }) => [pressed && styles.pressed]}
       onPress={() =>
-        Navigation.navigate("Search", {
+        Navigation.navigate(user?.id ? "Search" : "K-Search", {
           EventSource: "Home",
           query: searchQuery,
+          user: user,
         })
       }
     >

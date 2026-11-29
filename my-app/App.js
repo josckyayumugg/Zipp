@@ -27,12 +27,15 @@ import Search from "./screens/Search";
 import SeeAllScreen from "./screens/SeeAllScreen";
 import SettingsPage from "./screens/Settings";
 import TermsAndConditions from "./screens/TermsAnd";
+import { TouchableOpacity } from "react-native";
+import Landing from "./screens/Landing";
+import DealLanding from "./screens/DealLanding";
 
 import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-
+import DeleteAccount from "./screens/DeleteMyAccount";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-
+import { Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { GlobalStyles } from "./Constants";
 import HelpCenterPage from "./screens/Help";
@@ -61,6 +64,11 @@ import ErrorMessage from "./Components/ErrorMessage";
 import { useCountMyUnreadNotifications } from "./_CustomHooks/NotificationServices";
 import ChangeForgottenPassword from "./screens/ChangePasswordForgot";
 import PasswordTokenPage from "./screens/PasswordTokenPage";
+import DealContactsLanding from "./screens/ContactsDealsLanding";
+import ProductLanding from "./screens/ProductLanding";
+import ProductContactsLanding from "./Components/ProductcontactsLanding";
+import SearchLanding from "./screens/searchLanding";
+
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
@@ -198,6 +206,7 @@ function Tabs() {
             ),
           }}
         />
+
         <Tab.Screen
           name="Profile"
           component={Profile}
@@ -288,13 +297,99 @@ function AppContent() {
       <NavigationContainer ref={navigationRef}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen
-            name="login"
-            component={Login}
+            name="K-Home"
+            component={Landing}
+            options={({ navigation }) => ({
+              headerShown: true,
+              headerStyle: { backgroundColor: "#000" },
+              headerTintColor: "#fff", // title and back arrow color
+              headerRight: () => (
+                <TouchableOpacity
+                  onPress={() => navigation.navigate("login")}
+                  style={{
+                    backgroundColor: GlobalStyles.gold,
+                    marginRight: 6,
+                    paddingHorizontal: 16,
+                    paddingVertical: 6,
+                    borderRadius: 6,
+                  }}
+                >
+                  <Text
+                    style={{
+                      backgroundColor: GlobalStyles.gold,
+                      fontWeight: "600",
+                    }}
+                  >
+                    Login
+                  </Text>
+                </TouchableOpacity>
+              ),
+            })}
+          />
+
+          <Stack.Screen
+            name="K-Deal"
+            component={DealLanding}
             options={{
-              headerShown: false,
-              headerTintColor: "#fff", // back button and title color
+              headerShown: true,
+              headerTintColor: "#000", // back button and title color
             }}
           />
+          <Stack.Screen
+            name="K-Product"
+            component={ProductLanding}
+            options={{
+              headerShown: true,
+              headerTintColor: "#000", // back button and title color
+            }}
+          />
+          <Stack.Screen
+            name="K-Product Contacts"
+            component={ProductContactsLanding}
+            options={{
+              headerShown: true,
+              headerTintColor: "#000", // back button and title color
+            }}
+          />
+          <Stack.Screen
+            name="K-Search"
+            component={SearchLanding}
+            options={({ navigation }) => ({
+              headerShown: true,
+              headerStyle: { backgroundColor: "#000" },
+              headerTintColor: "#fff", // title and back arrow color
+              headerRight: () => (
+                <TouchableOpacity
+                  onPress={() => navigation.navigate("login")}
+                  style={{
+                    backgroundColor: GlobalStyles.gold,
+                    marginRight: 6,
+                    paddingHorizontal: 16,
+                    paddingVertical: 6,
+                    borderRadius: 6,
+                  }}
+                >
+                  <Text
+                    style={{
+                      backgroundColor: GlobalStyles.gold,
+                      fontWeight: "600",
+                    }}
+                  >
+                    Login
+                  </Text>
+                </TouchableOpacity>
+              ),
+            })}
+          />
+          <Stack.Screen
+            name="K-deal Contacts"
+            component={DealContactsLanding}
+            options={{
+              headerShown: true,
+              headerTintColor: "#000", // back button and title color
+            }}
+          />
+
           <Stack.Screen
             name="forgot"
             component={ForgotPassword}
@@ -303,6 +398,14 @@ function AppContent() {
               title: "Reset your Password",
               headerTintColor: "white",
               headerStyle: { backgroundColor: "black" },
+            }}
+          />
+          <Stack.Screen
+            name="login"
+            component={Login}
+            options={{
+              headerShown: true,
+              headerTintColor: "#000", // back button and title color
             }}
           />
           <Stack.Screen
@@ -556,6 +659,16 @@ function AppContent() {
         <Stack.Screen
           name="Privacy"
           component={PrivacyPolicy}
+          options={{
+            headerStyle: {
+              backgroundColor: GlobalStyles.Black,
+            },
+            headerTintColor: "#fff", // back button and title color
+          }}
+        />
+        <Stack.Screen
+          name="deleteAccount"
+          component={DeleteAccount}
           options={{
             headerStyle: {
               backgroundColor: GlobalStyles.Black,

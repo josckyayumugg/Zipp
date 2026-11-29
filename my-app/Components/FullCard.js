@@ -35,9 +35,10 @@ export default function FullWidthStoryCard({
 }) {
   const navigator = useNavigation();
   const { data: dataUser, isPending, error } = useGetCurrentUser();
+
   const {
     data: dataProfile,
-    isPending: isPendingProfile,
+    isLoading: isPendingProfile,
 
     error: errorProfile,
   } = useGetCurrentProfile(dataUser?.id);
@@ -82,7 +83,9 @@ export default function FullWidthStoryCard({
   return (
     <Pressable
       onPress={() => {
-        navigator.navigate("Deal", { dealId: item?.id });
+        navigator.navigate(dataUser?.id ? "Deal" : "K-Deal", {
+          dealId: item?.id,
+        });
       }}
     >
       <View
@@ -117,7 +120,9 @@ export default function FullWidthStoryCard({
             >
               <Ionicons name={"alert-circle-outline"} size={14} color={"red"} />
               <Text style={[styles?.smallText, styles.whiteT]}>
-                {error?.message || errorProfile?.message||"couldn't load your profile"}
+                {error?.message ||
+                  errorProfile?.message ||
+                  "couldn't load your profile"}
               </Text>
             </View>
           </View>

@@ -13,11 +13,11 @@ export default function ProductCard({
   Stylesy,
   isImageLoaded,
   setIsImageLoaded,
-
+  user,
   data,
 }) {
   const navigator = useNavigation();
-
+  
   const sellerId = data?.profileId;
   const {
     data: seller,
@@ -31,7 +31,9 @@ export default function ProductCard({
   return (
     <Pressable
       onPress={() => {
-        navigator.navigate("Product", { productId: data?.id });
+        navigator.navigate(user?.id ? "Product" : "K-Product", {
+          productId: data?.id,
+        });
       }}
       style={[
         Stylesy,

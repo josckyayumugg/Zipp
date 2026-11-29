@@ -31,13 +31,22 @@ module.exports = {
         },
       ],
 
-   
       [
         "expo-splash-screen",
         {
           backgroundColor: "#ffffff",
           image: "./assets/splash-icon.png",
           imageWidth: 200,
+        },
+      ],
+      [
+        "expo-image-picker",
+        {
+          photosPermission: false,
+
+          cameraPermission:
+            "$(PRODUCT_NAME) uses your camera to take photos of your spare  parts and add them to your products and deals listings.",
+          microphonePermission: false,
         },
       ],
       "expo-font",

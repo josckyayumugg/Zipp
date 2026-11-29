@@ -6,8 +6,9 @@ import { GlobalStyles } from "../Constants";
 
 import { useNavigation } from "@react-navigation/native";
 import Category from "./Category";
-export default function Categories() {
+export default function Categories({ user }) {
   const navigator = useNavigation();
+
   return (
     <View
       style={[
@@ -37,24 +38,42 @@ export default function Categories() {
           marginHorizontal: "auto",
         }}
       >
-        <Category searchQuery={"engine"} name="Engine" icon="cog-outline" />
+        <Category
+          searchQuery={"engine"}
+          name="Engine"
+          icon="cog-outline"
+          user={user}
+        />
         <Category
           name="brakes(feri)"
           searchQuery={"brakes"}
           icon="disc-outline"
+          user={user}
         />
-        <Category name="Lighting" searchQuery={"lights"} icon="bulb" />
+        <Category
+          name="Lighting"
+          searchQuery={"lights"}
+          icon="bulb"
+          user={user}
+        />
         <Category
           name="suspension"
           icon="build-outline"
           searchQuery={"suspension"}
+          user={user}
         />
         <Category
           name="electrical"
           icon="logo-electron"
           searchQuery={"electricity"}
+          user={user}
         />
-        <Category name="Others" icon="car-outline" searchQuery={"others"} />
+        <Category
+          name="Others"
+          icon="car-outline"
+          searchQuery={"others"}
+          user={user}
+        />
       </View>
     </View>
   );
