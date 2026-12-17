@@ -1,4 +1,4 @@
-import { Linking } from "react-native";
+import { Alert, Linking, Platform } from "react-native";
 
 export function formatDateTime(date) {
   return new Date(date).toLocaleString("en-GB", {
@@ -222,4 +222,23 @@ export function isEligibleForActivation(lastUpdatedAt) {
   const hoursSinceUpdate = (now - lastUpdated) / (1000 * 60 * 60);
 
   return hoursSinceUpdate >= 24;
+}
+
+export function handleDirections(directions) {
+ const destination = directions?.trim();
+
+  if (!destination) {
+    Alert.alert("Error", "This seller has not added a location");
+    return;
+  }
+
+  const query = encodeURIComponent(destination);
+  const url =
+    Platform.OS === "ios"
+      ? `https://maps.apple.com/?q=${query}`
+      : `https://www.google.com/maps/search/?api=1&query=${query}`;
+
+  Linking.openURL(url).catch(() => {
+    Alert.alert("Error", "Unable to open maps");
+  });
 }

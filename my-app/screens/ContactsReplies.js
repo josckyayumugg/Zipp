@@ -14,7 +14,7 @@ import { GlobalStyles } from "../Constants";
 import { useGetCurrentProfile } from "../_CustomHooks/Authentication";
 import LoadingPaging from "../Components/LoadingPaging";
 import { Pressable } from "react-native";
-import { openWebsite, toWhatsAppDigits } from "../Helpers";
+import { handleDirections, openWebsite, toWhatsAppDigits } from "../Helpers";
 import { getInitials, formatPhone } from "../Helpers";
 import { useCountProducts } from "../_CustomHooks/ProductServices";
 import { getYear } from "../Helpers";
@@ -61,14 +61,6 @@ export default function ContactsReply({ route, navigation }) {
     });
   };
 
-  const handleDirections = () => {
-    const query = encodeURIComponent(`${seller?.directions}`);
-    Linking.openURL(
-      `https://www.google.com/maps/search/?api=1&query=${query}`,
-    ).catch(() => {
-      Alert.alert("Error", "Unable to open maps");
-    });
-  };
 
   const initials = getInitials(seller?.businessNames);
   const year = getYear(seller?.createdAt); // "2026"
@@ -171,7 +163,7 @@ export default function ContactsReply({ route, navigation }) {
         </View>
         <TouchableOpacity
           style={styles.directionsBtn}
-          onPress={handleDirections}
+          onPress={() => handleDirections(seller?.directions)}
         >
           <Ionicons name="map-outline" size={16} color="black" />
           <Text style={styles.directionsBtnText}>Get Directions on Map</Text>
